@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Thu Nov 19 18:45:33 2026
+# Process ID: 12656
+# Current directory: X:/Logic design folder/final_project_Simon_game/final_project_Simon_game.runs/synth_1
+# Command line: vivado.exe -log audio_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source audio_top.tcl
+# Log file: X:/Logic design folder/final_project_Simon_game/final_project_Simon_game.runs/synth_1/audio_top.vds
+# Journal file: X:/Logic design folder/final_project_Simon_game/final_project_Simon_game.runs/synth_1\vivado.jou
+# Running On        :ECE-PHO115-12
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :19045
+# Processor Detail  :12th Gen Intel(R) Core(TM) i7-12700K
+# CPU Frequency     :3610 MHz
+# CPU Physical cores:12
+# CPU Logical cores :20
+# Host memory       :16853 MB
+# Swap memory       :3415 MB
+# Total Virtual     :20268 MB
+# Available Virtual :4513 MB
+#-----------------------------------------------------------
+source audio_top.tcl -notrace
