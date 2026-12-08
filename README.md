@@ -1,5 +1,5 @@
 # Vivado Vectors
-Simon game for EC311 final project
+**Simon Game EC311**
 
 ## Overview:
 
