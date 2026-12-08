@@ -35,10 +35,11 @@ BTNU / BTND / BTNL / BTNR --> Up/Down/Left/Right
 
 BTNC --> Reset
 
-``Displays:
+```
+Displays:
 LD0-LD3 Displays the sequences and your inputs
 LD4 is on when reverse mode is active
-``
+```
 # Code Structure
 ```
 src/
