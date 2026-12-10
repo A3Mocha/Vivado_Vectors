@@ -1,65 +1,32 @@
-# Vivado Vectors
-**Simon Game EC311**
+Today we are going to go implement the mini rover from the last 3 weeks in simulation using ROS, the robot operating system which we will be using throughout the rest of the semester. 
 
-## Overview:
+At a high level, the two important concepts we will use are ros topics and nodes. Nodes are components within ros that are responsible for performing tasks by executing arbitrary code, for example, we might have a node to control a wheel in the rover. Nodes communicate with other nodes using topics, which they can publish messages or subscribe to. 
 
-Our project recreates the classic game, Simon, a memory game using the Nexys A7 with a Python GUI on the PC. 
+For more information, look at:
+- https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html#
+- https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html
+Or a great tutorial series by the channel articulated robotics here: 
+https://beta.articulatedrobotics.xyz/tutorials/ready-for-ros/ros-overview
 
-Each round, the FPGA selects a random move (Up, Down, left, or Right), to a sequence that grows per every level the user passes. The player must then repeat the sequence on the push buttons, with a proper sequence leveling the player up to the next round, while a wrong button ends the game.
+To build the simulation today, we need a ros environment, there are many ways to do this, but for today, the simplest approach should be using a docker container. 
 
-In short, the FPGA runs the whole game's logic, while the PC handles the Python GUI through UART, showing the moves, level, score, and sound effect, which we recorded through the board's microphone.
+Make sure you have docker installed, which can be downloaded from here: https://hub.docker.com/welcome
 
-## Group Members: Jacob Yehuda, Alex Van Ess, Winson Guo
-
-## Demo Link: [insert youtube link here]
-
-## How to Run: 
-**Requirements:**
-- Nexys A7 FPGA Board
-- Vivado
-- Python 3
-- Windows PC
-
-**1) Programming the FPGA**
-Open Vivado and select bitstream/simon.top.bit
-OR
-Build it yourself by creating a Vivado project with part: xc7a100tcsg324-1, adding all the files in /src as design sources and the constraints/nexys_a7.xdc as the constraint file. Select generate bitsream after setting simon_top as the top module.
-
-**2) Start the GUI** 
-Set PORT in gui/simon_gui_final.py to the board's COM port. Then run python simon_gui_final.py from the gui/ folder.
-
-**3) To play:**
-SW0 - Off (Classic Mode), On (Reverse mode, which you must set before starting the game). 
-
-BTNU / BTND / BTNL / BTNR --> Up/Down/Left/Right
-
-BTNC --> Reset
-
-Displays:
-- LD0-LD3 Displays the sequences and your inputs
-- LD4 is on when reverse mode is active
-
-# Code Structure
+Then, download or clone this github repository and run: 
+```sh
+docker compose up --build
 ```
-src/
-  simon_top.v
-  debounce.v
-  uart_tx.v
-tb/
-  tb_debounce.v
-  tb_uart_tx.v
-constraints/
-  nexys_a7.xdc
-gui/
-  simon_gui_final.py
-  simon_gui.py
-bitstream/
-  simon_top.bit
-audio_recorder/
-  src/
-  constraints/
-  audio_top.bit
-  save_wav_audio.py
+And open the url: http://localhost:6080 which should open a linux virtual environment. 
+
+Within this virtual environment open two terminal windows, and run: 
+```sh
+ros2 run demo_nodes_cpp talker
+```
+In one terminal, and in the other,
+```sh
+ros2 run demo_nodes_cpp listener
 ```
 
-`simon_top` runs the game using `debounce` for the buttons, and `uart_tx` to connect it to the PC. The test benches in `tb/` verifies the debounce and UART files, and `audio_recorder/` was used to store our sound effects.
+If both terminals display the same messages, congratulations, you have successfully installed ros!
+
+Now, we can start working on trying to implement the simulation. 
