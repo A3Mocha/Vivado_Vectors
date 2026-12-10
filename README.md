@@ -9,6 +9,14 @@ Each round, the FPGA adds a random move (Up, Down, Left, or Right) to a sequence
 
 In short, the FPGA runs the whole game's logic, while the PC runs the Python GUI through UART, showing the moves, level, score, and sound effects, which we recorded through the board's microphone.
 
+## Features
+- Random sequence that grows by one per level, up to 16 levels
+- Difficulty increases per level, getting faster every level with less time to press each button
+- Reverse mode (SW0), which shifts the rule and makes it more challenging by requiring user to repeat the sequence backwards
+- Lose the game by either pressing the wrong button, or running out of time
+- Sound effects recorded by us using the board's microphone
+- 3D Python GUI, which displays score, high score, and countdown timer.
+
 ## Group Members
 Jacob Yehuda, Alex Van Ess, Winson Guo
 
@@ -40,6 +48,8 @@ Displays:
 - LD0–LD3 show the sequence and your inputs
 - LD4 is on when Reverse mode is active
 
+## How the Game Works
+
 ## Code Structure
 | File | Description |
 |---|---|
@@ -59,3 +69,5 @@ Displays:
 | `bitstream/simon_top.bit` | Ready to program bitstream for the game |
 | `bitstream/audio_top.bit` | Ready to program bitstream for the mic recorder |
 | `tools/save_wav_audio.py` | Saves mic recordings as WAV files |
+
+## Testing
