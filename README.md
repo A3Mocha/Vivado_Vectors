@@ -1,32 +1,61 @@
-Today we are going to go implement the mini rover from the last 3 weeks in simulation using ROS, the robot operating system which we will be using throughout the rest of the semester. 
+# Vivado Vectors
+**Simon Game EC311**
 
-At a high level, the two important concepts we will use are ros topics and nodes. Nodes are components within ros that are responsible for performing tasks by executing arbitrary code, for example, we might have a node to control a wheel in the rover. Nodes communicate with other nodes using topics, which they can publish messages or subscribe to. 
+## Overview
 
-For more information, look at:
-- https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html#
-- https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html
-Or a great tutorial series by the channel articulated robotics here: 
-https://beta.articulatedrobotics.xyz/tutorials/ready-for-ros/ros-overview
+Our project recreates the classic memory game Simon on the Nexys A7 FPGA, with a Python GUI on the PC.
 
-To build the simulation today, we need a ros environment, there are many ways to do this, but for today, the simplest approach should be using a docker container. 
+Each round, the FPGA adds a random move (Up, Down, Left, or Right) to a sequence that grows with every level the player passes. The player must repeat the sequence on the push buttons. A correct sequence levels the player up to the next round, while a wrong button or running out of time ends the game. Each level, the game also gets faster and the time limit gets shorter.
 
-Make sure you have docker installed, which can be downloaded from here: https://hub.docker.com/welcome
+In short, the FPGA runs the whole game's logic, while the PC runs the Python GUI through UART, showing the moves, level, score, and sound effects, which we recorded through the board's microphone.
 
-Then, download or clone this github repository and run: 
-```sh
-docker compose up --build
-```
-And open the url: http://localhost:6080 which should open a linux virtual environment. 
+## Group Members
+Jacob Yehuda, Alex Van Ess, Winson Guo
 
-Within this virtual environment open two terminal windows, and run: 
-```sh
-ros2 run demo_nodes_cpp talker
-```
-In one terminal, and in the other,
-```sh
-ros2 run demo_nodes_cpp listener
-```
+## Demo Link
+[insert youtube link here]
 
-If both terminals display the same messages, congratulations, you have successfully installed ros!
+## How to Run
+**Requirements:**
+- Nexys A7 FPGA board
+- Vivado
+- Python 3 with pyserial (`pip install pyserial`)
+- Windows PC (for sound)
 
-Now, we can start working on trying to implement the simulation. 
+**1) Program the FPGA**
+Open Vivado, go to Hardware Manager → Program Device, and select `bitstream/simon_top.bit`.
+OR
+Build it yourself by creating a Vivado project with part `xc7a100tcsg324-1`. Add `src/simon_top.v`, `src/debounce.v`, and `src/uart_tx.v` as design sources and `constraints/nexys_a7.xdc` as the constraint file. Set `simon_top` as the top module, then select Generate Bitstream.
+
+**2) Start the GUI**
+Run `python simon_gui_v3.py` from the `gui/` folder. Click Play on FPGA, and choose the board's COM port in the Settings menu if needed (default is COM5). There's also a Demo mode to play with the keyboard without the FPGA.
+
+**3) Play**
+- SW0: Off = Classic mode, On = Reverse mode (set before starting the game)
+- Any direction button: start a game
+- BTNU / BTND / BTNL / BTNR: Up / Down / Left / Right
+- BTNC: Reset
+
+Displays:
+- LD0–LD3 show the sequence and your inputs
+- LD4 is on when Reverse mode is active
+
+## Code Structure
+| File | Description |
+|---|---|
+| `src/simon_top.v` | Main game logic, runs the whole game |
+| `src/debounce.v` | Cleans up button presses so each one counts once |
+| `src/uart_tx.v` | Sends letters from the FPGA to the PC |
+| `src/audio_recorder/top.v` | Top module for the mic recorder |
+| `src/audio_recorder/pdm_to_pcm.v` | Turns the mic signal into audio samples |
+| `src/audio_recorder/uart_tx.v` | Faster UART for sending audio to the PC |
+| `tb/tb_debounce.v` | Tests the debouncer |
+| `tb/tb_uart_tx.v` | Tests the UART |
+| `tb/tb_simon_top.v` | Tests the full game |
+| `constraints/nexys_a7.xdc` | Pin mapping for the game |
+| `constraints/mic.xdc` | Pin mapping for the mic recorder |
+| `gui/simon_gui_v3.py` | The 3D Python GUI |
+| `gui/*.WAV` | Our sound effects |
+| `bitstream/simon_top.bit` | Ready to program bitstream for the game |
+| `bitstream/audio_top.bit` | Ready to program bitstream for the mic recorder |
+| `tools/save_wav_audio.py` | Saves mic recordings as WAV files |
