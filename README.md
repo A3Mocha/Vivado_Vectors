@@ -11,7 +11,7 @@ In short, the FPGA runs the whole game's logic, while the PC handles the Python 
 
 ## Group Members: Jacob Yehuda, Alex Van Ess, Winson Guo
 
-## Demo Link: [insert youtube link here]
+## Demo Link: https://youtu.be/1spxHQOuviM?is=oOz_N90Z6ez2xh5m
 
 ## How to Run:
 **Requirements:**
