@@ -79,7 +79,7 @@ Displays:
 | `gui/*.WAV` | Our sound effects |
 | `bitstream/simon_top.bit` | Ready to program bitstream for the game |
 | `bitstream/audio_top.bit` | Ready to program bitstream for the mic recorder |
-| `tools/save_wav_audio.py` | Saves mic recordings as WAV files |
+| `src/audio_recorder/save_wav_audio.py` | Saves mic recordings as WAV files |
 
 ## Testing
 Each testbench in `tb/` prints Passed or Failed for every check. To run one in Vivado, set it as the simulation top, run the simulation, and type `run all` in the Tcl console.
